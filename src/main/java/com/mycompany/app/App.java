@@ -5,7 +5,10 @@
 
 package com.mycompany.app;
 
+import java.awt.GraphicsEnvironment;
 import java.util.Scanner;
+
+import javax.swing.SwingUtilities;
 
 /**
  * Smart Meal Selector - A dinner randomizer app for families.
@@ -18,6 +21,15 @@ public class App {
     private static boolean ignoreRules = false;
 
     public static void main(String[] args) {
+        if (!GraphicsEnvironment.isHeadless()) {
+            SwingUtilities.invokeLater(() -> new MealSelectorFrame(new RecipeManager()).setVisible(true));
+            return;
+        }
+
+        runConsoleMode();
+    }
+
+    private static void runConsoleMode() {
         recipeManager = new RecipeManager();
         scanner = new Scanner(System.in);
 

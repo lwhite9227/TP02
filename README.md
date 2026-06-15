@@ -8,6 +8,56 @@ This is a sample project that lets you try out either option in a few easy steps
 
 > **Note:** If you already have a Codespace or dev container, you can jump to the [Things to try](#things-to-try) section.
 
+## Design Overview
+
+The app is intentionally small, but the main responsibilities are separated so the flow is easy to understand and extend.
+
+```mermaid
+classDiagram
+   class App {
+      +main(String[] args)
+      -displayMainMenu()
+      -randomizeDinner()
+      -displayRecipe()
+      -acceptRecipe()
+      -displayAvailableCuisines()
+   }
+
+   class RecipeManager {
+      -List~Recipe~ recipes
+      -String lastCuisine
+      +getRandomRecipe(boolean ignoreRules) Recipe
+      +saveLastCuisine(String cuisine)
+      +getLastCuisine() String
+      +getAvailableCuisines() List~String~
+      +getRecipesByCuisine(String cuisine) List~Recipe~
+   }
+
+   class Recipe {
+      -String name
+      -String cuisine
+      -List~String~ ingredients
+      -String instructions
+      -int cookTime
+      -String description
+      +getName() String
+      +getCuisine() String
+      +getIngredients() List~String~
+      +getInstructions() String
+      +getCookTime() int
+      +getDescription() String
+   }
+
+   App --> RecipeManager : coordinates selection
+   RecipeManager --> Recipe : returns recipe data
+```
+
+Example flow:
+
+1. `App` starts the menu loop.
+2. `RecipeManager` chooses a recipe and avoids repeating the last cuisine when rules are enabled.
+3. `Recipe` holds the display-ready details for the selected meal.
+
 ## Setting up the development container
 
 ### GitHub Codespaces
